@@ -1,0 +1,24 @@
+{
+  "name": "Fiche d'Intervention Secourisme",
+  "short_name": "Fiche Interv.",
+  "description": "Application de gestion des fiches d'intervention secourisme",
+  "start_url": "fiche-intervention-mobile.html",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAA7AAAAOwBeShxvQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAKgSURBVFiF7ZdNaBNBFMd/s5vdZJM0TZq0aWvV+lFRq4iCeFBBPHjw4MWDBy8evHkQD4IgePEiePMiCB48iCAIHhQRxYMfqFgQtbZWa1tbP5I2TZrNZnezOx6aQJrGbDYx9aA/2Jcz7/3fvHlvlh0IgiAIgiAIgiD8/6xYAVBW/v9ARAaDwU8f4lOMRqOGLMsaQJdl+UZJScnrjo6Of4Ivls1mw6fTaWRZJpFI5AB8Pp/dbDZPGwyGvYA3+wfWmK4/eXl5Q8PDw9TV1a0DsNlspFIpDwbDrI+urq7ednJyciYvL/g9LS0t89vb2z1tbW0P0+l0oaCg4Ptisbhzc3OHAb9+Yx/rdrvLp6amLq2uruqA+vp6otEo8Xi8WlXVlmAwGG5ubp4oLi5+o+u6Gg6HLTabbgB0t9s9+T2r0+lUy8rK7uq6rgMUFhYSiUSIxWKVqqp2jo2NPW5qajoXCoVmFhcXndFoVF9cXPQqimIHdJ/PN/gtq9vtLisqKrqXyWT0goICIpEIsViswmw230gkEolkMnk+GAy+tNlse4LB4ItAILDH7XYjSRKaphGPx3cHg8H93xL7XS7X5KxWq9bU1NSjcDhcPDMzY1UU5WY6nUZVVSwWC5IkkUqlSKVS+Hw+ampqhnRdr25ubu6IxWI0NjaGV1dXT+VyzEaj8e/1Wq1Wsf06evToQCqV6tA0DZPJhN1uR5Zl4vE4lZWVWK1WAoFAFqgBvlitVs1utx/K5Xh7e7syk8k4l5eXrY2NjZqmaXg8nqzNZtN1XdfPnz+PpmnU1tZitVrxer0sLCw4AK/f7z+Yy/HOzs6BcDh8bn5+3r68vGy1WCy/Hk5W48TExGhXV9dg7ocWBEEQBEEQBEH4a/wA0mDdOaU/KP8AAAAASUVORK5CYII=",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAA7AAAAOwBeShxvQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAKgSURBVFiF7ZdNaBNBFMd/s5vdZJM0TZq0aWvV+lFRq4iCeFBBPHjw4MWDBy8evHkQD4IgePEiePMiCB48iCAIHhQRxYMfqFgQtbZWa1tbP5I2TZrNZnezOx6aQJrGbDYx9aA/2Jcz7/3fvHlvlh0IgiAIgiAIgiD8/6xYAVBW/v9ARAaDwU8f4lOMRqOGLMsaQJdl+UZJScnrjo6Of4Ivls1mw6fTaWRZJpFI5AB8Pp/dbDZPGwyGvYA3+wfWmK4/eXl5Q8PDw9TV1a0DsNlspFIpDwbDrI+urq7ednJyciYvL/g9LS0t89vb2z1tbW0P0+l0oaCg4Ptisbhzc3OHAb9+Yx/rdrvLp6amLq2uruqA+vp6otEo8Xi8WlXVlmAwGG5ubp4oLi5+o+u6Gg6HLTabbgB0t9s9+T2r0+lUy8rK7uq6rgMUFhYSiUSIxWKVqqp2jo2NPW5qajoXCoVmFhcXndFoVF9cXPQqimIHdJ/PN/gtq9vtLisqKrqXyWT0goICIpEIsViswmw230gkEolkMnk+GAy+tNlse4LB4ItAILDH7XYjSRKaphGPx3cHg8H93xL7XS7X5KxWq9bU1NSjcDhcPDMzY1UU5WY6nUZVVSwWC5IkkUqlSKVS+Hw+ampqhnRdr25ubu6IxWI0NjaGV1dXT+VyzEaj8e/1Wq1Wsf06evToQCqV6tA0DZPJhN1uR5Zl4vE4lZWVWK1WAoFAFqgBvlitVs1utx/K5Xh7e7syk8k4l5eXrY2NjZqmaXg8nqzNZtN1XdfPnz+PpmnU1tZitVrxer0sLCw4AK/f7z+Yy/HOzs6BcDh8bn5+3r68vGy1WCy/Hk5W48TExGhXV9dg7ocWBEEQBEEQBEH4a/wA0mDdOaU/KP8AAAAASUVORK5CYII=",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

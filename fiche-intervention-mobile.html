@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Fiche Intervention">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAA7AAAAOwBeShxvQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAKgSURBVFiF7ZdNaBNBFMd/s5vdZJM0TZq0aWvV+lFRq4iCeFBBPHjw4MWDBy8evHkQD4IgePEiePMiCB48iCAIHhQRxYMfqFgQtbZWa1tbP5I2TZrNZnezOx6aQJrGbDYx9aA/2Jcz7/3fvHlvlh0IgiAIgiAIgiD8/6xYAVBW/v9ARAaDwU8f4lOMRqOGLMsaQJdl+UZJScnrjo6Of4Ivls1mw6fTaWRZJpFI5AB8Pp/dbDZPGwyGvYA3+wfWmK4/eXl5Q8PDw9TV1a0DsNlspFIpDwbDrI+urq7ednJyciYvL/g9LS0t89vb2z1tbW0P0+l0oaCg4Ptisbhzc3OHAb9+Yx/rdrvLp6amLq2uruqA+vp6otEo8Xi8WlXVlmAwGG5ubp4oLi5+o+u6Gg6HLTabbgB0t9s9+T2r0+lUy8rK7uq6rgMUFhYSiUSIxWKVqqp2jo2NPW5qajoXCoVmFhcXndFoVF9cXPQqimIHdJ/PN/gtq9vtLisqKrqXyWT0goICIpEIsViswmw230gkEolkMnk+GAy+tNlse4LB4ItAILDH7XYjSRKaphGPx3cHg8H93xL7XS7X5KxWq9bU1NSjcDhcPDMzY1UU5WY6nUZVVSwWC5IkkUqlSKVS+Hw+ampqhnRdr25ubu6IxWI0NjaGV1dXT+VyzEaj8e/1Wq1Wsf06evToQCqV6tA0DZPJhN1uR5Zl4vE4lZWVWK1WAoFAFqgBvlitVs1utx/K5Xh7e7syk8k4l5eXrY2NjZqmaXg8nqzNZtN1XdfPnz+PpmnU1tZitVrxer0sLCw4AK/f7z+Yy/HOzs6BcDh8bn5+3r68vGy1WCy/Hk5W48TExGhXV9dg7ocWBEEQBEEQBEH4a/wA0mDdOaU/KP8AAAAASUVORK5CYII=">
+    <title>Fiche d'Intervention Mobile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f5f7fa;
+            padding-bottom: 80px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .header-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .header-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .header-field label {
+            font-size: 11px;
+            opacity: 0.9;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .header-field input {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            color: white;
+            padding: 10px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-field input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 4px;
+            margin-top: 12px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: white;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .container {
+            padding: 15px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .section-header .icon {
+            transition: transform 0.3s ease;
+            font-size: 20px;
+        }
+        
+        .section-header.collapsed .icon {
+            transform: rotate(-90deg);
+        }
+        
+        .section-content {
+            padding: 16px;
+            max-height: 5000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .section-content.collapsed {
+            max-height: 0;
+            padding: 0 16px;
+        }
+        
+        .field-group {
+            margin-bottom: 16px;
+        }
+        
+        .field-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .field-group input[type="text"],
+        .field-group input[type="date"],
+        .field-group input[type="time"],
+        .field-group input[type="number"],
+        .field-group input[type="tel"],
+        .field-group textarea,
+        .field-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+            background: #f8fafc;
+        }
+        
+        .field-group input:focus,
+        .field-group textarea:focus,
+        .field-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+        
+        .field-group textarea {
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .field-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        
+        .checkbox-label:active {
+            transform: scale(0.98);
+        }
+        
+        .checkbox-label input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .checkbox-label.checked {
+            background: #eef2ff;
+            border-color: #667eea;
+        }
+        
+        .urgence-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 3px solid #dc2626;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        
+        .urgence-box .title {
+            font-weight: 700;
+            color: #dc2626;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .urgence-checkboxes {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .urgence-checkboxes .checkbox-label {
+            background: white;
+            border-color: #dc2626;
+            font-weight: 600;
+        }
+        
+        .urgence-checkboxes .checkbox-label.checked {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .vitals-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .vitals-card .title {
+            font-weight: 700;
+            color: #0369a1;
+            font-size: 14px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .vitals-inputs {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .vital-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .vital-input label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #0369a1;
+            min-width: 60px;
+        }
+        
+        .vital-input input {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px;
+            font-size: 15px;
+            text-align: center;
+        }
+        
+        .vital-input .unit {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .pain-scale {
+            margin: 16px 0;
+        }
+        
+        .pain-scale .title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .pain-numbers {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .pain-box {
+            aspect-ratio: 1;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        .pain-box:active {
+            transform: scale(0.95);
+        }
+        
+        .pain-box.selected {
+            background: #dc2626;
+            color: white;
+            border-color: #dc2626;
+            transform: scale(1.1);
+        }
+        
+        .pain-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #64748b;
+        }
+        
+        .lesion-table {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        
+        .lesion-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        .lesion-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 6px;
+            font-weight: 600;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            font-size: 11px;
+        }
+        
+        .lesion-table td {
+            padding: 10px 6px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .lesion-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+            background: #f8fafc;
+            position: sticky;
+            left: 0;
+            font-size: 12px;
+        }
+        
+        .lesion-table td input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .aspect-grid {
+            display: grid;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        
+        .aspect-row {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        
+        .aspect-row .label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+        
+        .aspect-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .aspect-option {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13px;
+        }
+        
+        .aspect-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .gestes-grid {
+            display: grid;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        
+        .geste-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .geste-item.checked {
+            background: #eef2ff;
+            border-color: #667eea;
+        }
+        
+        .geste-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+        
+        .geste-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+        
+        .geste-detail {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .geste-detail input {
+            width: 70px;
+            padding: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 13px;
+        }
+        
+        .geste-detail span {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .surveillance-table {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        
+        .surveillance-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        .surveillance-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .surveillance-table td {
+            padding: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .surveillance-table input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-size: 12px;
+            padding: 4px;
+        }
+        
+        .signature-section {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        
+        .signature-section .title {
+            font-weight: 700;
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .signature-canvas {
+            width: 100%;
+            height: 120px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            margin-top: 10px;
+            touch-action: none;
+        }
+        
+        .btn-clear {
+            margin-top: 8px;
+            padding: 8px 16px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .save-button {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            cursor: pointer;
+            z-index: 50;
+            letter-spacing: 0.5px;
+        }
+        
+        .save-button:active {
+            transform: translateX(-50%) scale(0.95);
+        }
+        
+        .divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 16px 0;
+        }
+        
+        .subsection-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #4a5568;
+            margin: 16px 0 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #dbeafe;
+            color: #1e40af;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        @media (max-width: 380px) {
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .pain-numbers {
+                gap: 2px;
+            }
+            
+            .pain-box {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📋 FICHE D'INTERVENTION</h1>
+    <div class="header-fields">
+        <div class="header-field">
+            <label>N° Intervention</label>
+            <input type="text" placeholder="N°">
+        </div>
+        <div class="header-field">
+            <label>Date</label>
+            <input type="date">
+        </div>
+        <div class="header-field">
+            <label>Département</label>
+            <input type="text" placeholder="Dpt">
+        </div>
+        <div class="header-field">
+            <label>Heure d'appel</label>
+            <input type="time">
+        </div>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- État civil -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>👤 ÉTAT CIVIL</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="field-group">
+                <label>Nom</label>
+                <input type="text" placeholder="Nom de famille">
+            </div>
+            
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Prénom</label>
+                    <input type="text" placeholder="Prénom">
+                </div>
+                <div class="field-group">
+                    <label>Dossard n°</label>
+                    <input type="text" placeholder="N°">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Date de naissance</label>
+                    <input type="date">
+                </div>
+                <div class="field-group">
+                    <label>Âge</label>
+                    <input type="number" placeholder="Âge">
+                </div>
+            </div>
+            
+            <div class="checkbox-label">
+                <input type="checkbox" id="mineur">
+                <label for="mineur">Mineur isolé</label>
+            </div>
+            
+            <div class="field-group">
+                <label>Adresse complète</label>
+                <input type="text" placeholder="Adresse">
+            </div>
+            
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Code postal</label>
+                    <input type="text" placeholder="Code postal">
+                </div>
+                <div class="field-group">
+                    <label>Ville</label>
+                    <input type="text" placeholder="Ville">
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Personne à prévenir</label>
+                <input type="text" placeholder="Nom de la personne">
+            </div>
+            
+            <div class="field-group">
+                <label>Téléphone</label>
+                <input type="tel" placeholder="Numéro de téléphone">
+            </div>
+        </div>
+    </div>
+
+    <!-- Horaires -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>🕐 HORAIRES</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Appel</label>
+                    <input type="time">
+                </div>
+                <div class="field-group">
+                    <label>Origine</label>
+                    <input type="text" placeholder="15/18/Témoin">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Arrivée / Prise en charge</label>
+                    <input type="time">
+                </div>
+                <div class="field-group">
+                    <label>Bilan SAMU</label>
+                    <input type="time">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Départ du lieu</label>
+                    <input type="time">
+                </div>
+                <div class="field-group">
+                    <label>Arrivée hôpital</label>
+                    <input type="time">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nature de l'intervention -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>📝 NATURE DE L'INTERVENTION</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="field-group">
+                <label>Heure de survenue</label>
+                <input type="time">
+            </div>
+            
+            <div class="checkbox-grid">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="petit-soin">
+                    <label for="petit-soin">Petit soin</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="traumatisme">
+                    <label for="traumatisme">Traumatisme</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="accident">
+                    <label for="accident">Accident</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="malaise">
+                    <label for="malaise">Malaise/maladie</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="trouble">
+                    <label for="trouble">Trouble comport.</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="psy">
+                    <label for="psy">Soutien Psy</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="intox">
+                    <label for="intox">Intoxication</label>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Heure de prise (intoxication)</label>
+                <input type="time" placeholder="Si intoxication">
+            </div>
+            
+            <div class="field-group">
+                <label>Autre nature</label>
+                <input type="text" placeholder="Préciser">
+            </div>
+        </div>
+    </div>
+
+    <!-- Lieu d'intervention -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>📍 LIEU D'INTERVENTION</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="field-group">
+                <label>Nom du DPS</label>
+                <input type="text" placeholder="Nom du dispositif">
+            </div>
+            
+            <div class="field-group">
+                <label>Adresse ou lieu</label>
+                <input type="text" placeholder="Adresse précise">
+            </div>
+            
+            <div class="subsection-title">TYPE DE DPS</div>
+            <div class="checkbox-grid">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="statique">
+                    <label for="statique">Statique</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="dynamique">
+                    <label for="dynamique">Dynamique</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="plan-sec">
+                    <label for="plan-sec">Plan de secours</label>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Autre type DPS</label>
+                <input type="text" placeholder="Préciser">
+            </div>
+            
+            <div class="subsection-title">RÉSEAU</div>
+            <div class="checkbox-grid">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="lieu-public">
+                    <label for="lieu-public">Lieu public</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="domicile">
+                    <label for="domicile">Domicile</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="voie-pub">
+                    <label for="voie-pub">Voie publique</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="travail">
+                    <label for="travail">Travail</label>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Autre réseau</label>
+                <input type="text" placeholder="Préciser">
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilan circonstanciel -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>🔍 BILAN CIRCONSTANCIEL</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="field-group">
+                <label>Circonstances</label>
+                <textarea placeholder="Décrire les circonstances de l'intervention"></textarea>
+            </div>
+            
+            <div class="field-group">
+                <label>Plaintes exprimées</label>
+                <textarea placeholder="Plaintes de la victime"></textarea>
+            </div>
+            
+            <div class="field-group">
+                <label>Durée de la gêne</label>
+                <input type="text" placeholder="Ex: 10 min, 2h...">
+            </div>
+            
+            <div class="subsection-title">TÉMOIN VISUEL</div>
+            <div class="checkbox-grid">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="temoin-oui">
+                    <label for="temoin-oui">OUI</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="temoin-non">
+                    <label for="temoin-non">NON</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="temoin-fam">
+                    <label for="temoin-fam">Famille</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="temoin-med">
+                    <label for="temoin-med">Médecin</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="temoin-sec">
+                    <label for="temoin-sec">Autres secours</label>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Autre témoin</label>
+                <input type="text" placeholder="Préciser">
+            </div>
+            
+            <div class="field-group">
+                <label>Gestes entrepris par le témoin</label>
+                <input type="text" placeholder="Gestes réalisés avant l'arrivée des secours">
+            </div>
+            
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Risque particulier</label>
+                    <select>
+                        <option value="">Sélectionner</option>
+                        <option value="non">NON</option>
+                        <option value="oui">OUI</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Préciser le risque</label>
+                    <input type="text" placeholder="Si OUI, préciser">
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Demande de renfort</label>
+                    <select>
+                        <option value="">Sélectionner</option>
+                        <option value="non">NON</option>
+                        <option value="oui">OUI</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label>Type de renfort</label>
+                    <input type="text" placeholder="Si OUI, préciser">
+                </div>
+            </div>
+            
+            <div class="urgence-box">
+                <div class="title">⚠️ URGENCE VITALE</div>
+                <div class="urgence-checkboxes">
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="obst-va">
+                        <label for="obst-va">Obstruction des voies aériennes</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="hemor">
+                        <label for="hemor">Hémorragie</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="inconsc">
+                        <label for="inconsc">Inconscience</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="arr-resp">
+                        <label for="arr-resp">Arrêt respiratoire</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="arr-card">
+                        <label for="arr-card">Arrêt cardiaque</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilan d'urgence vitale -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>🚨 BILAN D'URGENCE VITALE</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            
+            <!-- Conscience -->
+            <div class="vitals-card">
+                <div class="title">🧠 CONSCIENCE</div>
+                <div class="checkbox-grid">
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="ouv-yeux">
+                        <label for="ouv-yeux">Ouverture yeux</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="rep-verb">
+                        <label for="rep-verb">Rép. verbale adaptée</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="desorient">
+                        <label for="desorient">Désorientation</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="rep-mot">
+                        <label for="rep-mot">Rép. motrice adaptée</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="def-mot">
+                        <label for="def-mot">Déficit moteur</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="asym-pup">
+                        <label for="asym-pup">Asymétrie pupilles</label>
+                    </div>
+                </div>
+                
+                <div class="field-group">
+                    <label>PCI - Durée</label>
+                    <input type="text" placeholder="Durée de la perte de connaissance">
+                </div>
+            </div>
+            
+            <!-- Ventilation -->
+            <div class="vitals-card">
+                <div class="title">🫁 VENTILATION</div>
+                <div class="vitals-inputs">
+                    <div class="vital-input">
+                        <label>Fréquence</label>
+                        <input type="number" placeholder="FR">
+                        <span class="unit">/min</span>
+                    </div>
+                    <div class="vital-input">
+                        <label>SpO₂</label>
+                        <input type="number" placeholder="SpO₂">
+                        <span class="unit">%</span>
+                    </div>
+                </div>
+                
+                <div class="field-row" style="margin-top: 12px;">
+                    <div class="field-group">
+                        <label>Ventilation ample</label>
+                        <select>
+                            <option value="">-</option>
+                            <option value="oui">OUI</option>
+                            <option value="non">NON</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Ventilation régulière</label>
+                        <select>
+                            <option value="">-</option>
+                            <option value="oui">OUI</option>
+                            <option value="non">NON</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Circulation -->
+            <div class="vitals-card">
+                <div class="title">❤️ CIRCULATION</div>
+                <div class="vitals-inputs">
+                    <div class="vital-input">
+                        <label>Fréquence</label>
+                        <input type="number" placeholder="FC">
+                        <span class="unit">/min</span>
+                    </div>
+                    <div class="vital-input">
+                        <label>T.A.</label>
+                        <input type="text" placeholder="Ex: 120/80">
+                        <span class="unit">mmHg</span>
+                    </div>
+                    <div class="vital-input">
+                        <label>Réf. T.A.</label>
+                        <input type="text" placeholder="Référence">
+                    </div>
+                </div>
+                
+                <div class="checkbox-grid" style="margin-top: 12px;">
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="regulier">
+                        <label for="regulier">Régulier</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="bien-frappe">
+                        <label for="bien-frappe">Bien frappé</label>
+                    </div>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="pouls-rad">
+                        <label for="pouls-rad">Pouls radial</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Aspect peau -->
+            <div class="subsection-title">ASPECT DE LA PEAU ET MUQUEUSES</div>
+            
+            <div class="aspect-grid">
+                <div class="aspect-row">
+                    <div class="label">Coloration</div>
+                    <div class="aspect-options">
+                        <div class="aspect-option" onclick="selectAspect(this)">Rose</div>
+                        <div class="aspect-option" onclick="selectAspect(this)">Pâle</div>
+                        <div class="aspect-option" onclick="selectAspect(this)">Cyanose</div>
+                    </div>
+                </div>
+                
+                <div class="aspect-row">
+                    <div class="label">Température</div>
+                    <div class="aspect-options">
+                        <div class="aspect-option" onclick="selectAspect(this)">Chaude</div>
+                        <div class="aspect-option" onclick="selectAspect(this)">Froide</div>
+                    </div>
+                </div>
+                
+                <div class="aspect-row">
+                    <div class="label">Humidité</div>
+                    <div class="aspect-options">
+                        <div class="aspect-option" onclick="selectAspect(this)">Sèche</div>
+                        <div class="aspect-option" onclick="selectAspect(this)">Sueurs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilan complémentaire -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>📊 BILAN COMPLÉMENTAIRE</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            
+            <div class="lesion-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Localisation</th>
+                            <th>Hém.</th>
+                            <th>Doul.</th>
+                            <th>Déf.</th>
+                            <th>Cont.</th>
+                            <th>Plaie</th>
+                            <th>Brûl.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Crâne</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Face</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Nuque/cou</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Dos</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Thorax</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Abdomen</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Bassin</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Membre sup. D</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Membre sup. G</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Membre inf. D</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td>Membre inf. G</td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                            <td><input type="checkbox"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pain-scale">
+                <div class="title">ÉCHELLE DE DOULEUR (0 = pas de douleur, 10 = intolérable)</div>
+                <div class="pain-numbers">
+                    <div class="pain-box" onclick="selectPain(this, 0)">0</div>
+                    <div class="pain-box" onclick="selectPain(this, 1)">1</div>
+                    <div class="pain-box" onclick="selectPain(this, 2)">2</div>
+                    <div class="pain-box" onclick="selectPain(this, 3)">3</div>
+                    <div class="pain-box" onclick="selectPain(this, 4)">4</div>
+                    <div class="pain-box" onclick="selectPain(this, 5)">5</div>
+                    <div class="pain-box" onclick="selectPain(this, 6)">6</div>
+                    <div class="pain-box" onclick="selectPain(this, 7)">7</div>
+                    <div class="pain-box" onclick="selectPain(this, 8)">8</div>
+                    <div class="pain-box" onclick="selectPain(this, 9)">9</div>
+                    <div class="pain-box" onclick="selectPain(this, 10)">10</div>
+                </div>
+                <div class="pain-labels">
+                    <span>Pas de douleur</span>
+                    <span>Douleur intolérable</span>
+                </div>
+            </div>
+            
+            <div class="subsection-title">SIGNES PARTICULIERS</div>
+            <div class="checkbox-grid">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="asym-fac">
+                    <label for="asym-fac">Asymétrie faciale</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="anom-par">
+                    <label for="anom-par">Anomalie parole</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="def-sens-sup">
+                    <label for="def-sens-sup">Déficit sens. mb. sup.</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="def-sens-inf">
+                    <label for="def-sens-inf">Déficit sens. mb. inf.</label>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Température corporelle</label>
+                <input type="number" step="0.1" placeholder="T° en °C">
+            </div>
+        </div>
+    </div>
+
+    <!-- Gestes & Soins -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>🏥 GESTES D'URGENCE & SOINS</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            
+            <div class="gestes-grid">
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="desinf">
+                        <label for="desinf">Désinfection</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="arros">
+                        <label for="arros">Arrosage</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="panse">
+                        <label for="panse">Pansement</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="refroid">
+                        <label for="refroid">Refroidissement</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="degage">
+                        <label for="degage">Dégagement</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="retrait-casq">
+                        <label for="retrait-casq">Retrait de casque</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="desobst">
+                        <label for="desobst">Désobstruction VA</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="lva">
+                        <label for="lva">LVA</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="aspir">
+                        <label for="aspir">Aspiration</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="pls-g">
+                        <label for="pls-g">PLS</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="panse-comp">
+                        <label for="panse-comp">Pansement compressif</label>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="garrot">
+                        <label for="garrot">Garrot</label>
+                    </div>
+                    <div class="geste-detail">
+                        <input type="time" placeholder="Heure">
+                        <span>h</span>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="o2">
+                        <label for="o2">O₂</label>
+                    </div>
+                    <div class="geste-detail">
+                        <input type="number" placeholder="L">
+                        <span>L/min</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="field-row" style="margin-top: 12px;">
+                <div class="field-group">
+                    <label>Type O₂</label>
+                    <select>
+                        <option value="">-</option>
+                        <option value="inhal">Inhalation</option>
+                        <option value="insuffl">Insufflation</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="gestes-grid">
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="mce">
+                        <label for="mce">MCE</label>
+                    </div>
+                    <div class="geste-detail">
+                        <input type="time" placeholder="Début">
+                        <span>h</span>
+                    </div>
+                </div>
+                
+                <div class="geste-item">
+                    <div class="geste-label">
+                        <input type="checkbox" id="dsa">
+                        <label for="dsa">DSA</label>
+                    </div>
+                    <div class="geste-detail">
+                        <input type="time" placeholder="Heure">
+                        <span>h</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Nombre de chocs DSA</label>
+                <input type="number" placeholder="Nombre de chocs">
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="subsection-title">POSITION D'ATTENTE</div>
+            <div class="checkbox-grid">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="assis">
+                    <label for="assis">Assis</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="demi-assis">
+                    <label for="demi-assis">½ assis</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="plat-dos">
+                    <label for="plat-dos">À plat dos</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="jambes-flech">
+                    <label for="jambes-flech">Jambes fléchies</label>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="subsection-title">MISE EN CONDITION</div>
+            <div class="checkbox-grid">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="collier">
+                    <label for="collier">Collier cervical</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="plan-dur">
+                    <label for="plan-dur">Plan dur</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="matelas-dep">
+                    <label for="matelas-dep">Matelas dépression</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="att-cerv">
+                    <label for="att-cerv">Attelle cerv.-thor.</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="att-sup">
+                    <label for="att-sup">Attelles mb. sup.</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="att-inf">
+                    <label for="att-inf">Attelles mb. inf.</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="echarpe">
+                    <label for="echarpe">Écharpe</label>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Autre mise en condition</label>
+                <input type="text" placeholder="Préciser">
+            </div>
+        </div>
+    </div>
+
+    <!-- Antécédents -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>📋 ANTÉCÉDENTS</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="subsection-title">PREMIÈRE FOIS</div>
+            <div class="field-row">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="prem-oui">
+                    <label for="prem-oui">OUI</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="prem-non">
+                    <label for="prem-non">NON</label>
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Maladies connues</label>
+                <textarea placeholder="Maladies connues de la victime"></textarea>
+            </div>
+            
+            <div class="field-group">
+                <label>Hospitalisations</label>
+                <textarea placeholder="Hospitalisations antérieures"></textarea>
+            </div>
+            
+            <div class="field-group">
+                <label>Traitements</label>
+                <textarea placeholder="Traitements en cours"></textarea>
+            </div>
+            
+            <div class="checkbox-label">
+                <input type="checkbox" id="ordo">
+                <label for="ordo">Ordonnance jointe</label>
+            </div>
+            
+            <div class="field-group">
+                <label>Allergies</label>
+                <input type="text" placeholder="Allergies connues">
+            </div>
+            
+            <div class="field-group">
+                <label>Divers</label>
+                <textarea placeholder="Autres informations"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Surveillance -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>📈 SURVEILLANCE</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="surveillance-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Horaires</th>
+                            <th><input type="time"></th>
+                            <th><input type="time"></th>
+                            <th><input type="time"></th>
+                            <th><input type="time"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="text-align: left; font-weight: bold; background: #f8fafc;">Fréq. respi. + SpO₂</td>
+                            <td><input type="text" placeholder="FR/SpO₂"></td>
+                            <td><input type="text" placeholder="FR/SpO₂"></td>
+                            <td><input type="text" placeholder="FR/SpO₂"></td>
+                            <td><input type="text" placeholder="FR/SpO₂"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: left; font-weight: bold; background: #f8fafc;">Fréq. circu. + T.A.</td>
+                            <td><input type="text" placeholder="FC/TA"></td>
+                            <td><input type="text" placeholder="FC/TA"></td>
+                            <td><input type="text" placeholder="FC/TA"></td>
+                            <td><input type="text" placeholder="FC/TA"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Observations -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>📝 OBSERVATIONS</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="field-group">
+                <textarea placeholder="Observations générales, évolution, remarques..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Devenir de la victime -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>🏁 DEVENIR DE LA VICTIME</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            <div class="checkbox-grid">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="refus-soins">
+                    <label for="refus-soins">Refus de soins</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="refus-transp">
+                    <label for="refus-transp">Refus de transport</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="soins-place">
+                    <label for="soins-place">Soins sur place</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="medecin-dev">
+                    <label for="medecin-dev">Médecin</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="fuite">
+                    <label for="fuite">Fuite</label>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="decede">
+                    <label for="decede">Victime décédée</label>
+                </div>
+            </div>
+            
+            <div class="subsection-title">ÉVACUATION</div>
+            <div class="field-row">
+                <div class="checkbox-label">
+                    <input type="checkbox" id="crf">
+                    <label for="crf">CRf</label>
+                </div>
+                <div class="field-group">
+                    <label>Autre évacuation</label>
+                    <input type="text" placeholder="Préciser">
+                </div>
+            </div>
+            
+            <div class="field-group">
+                <label>Lieu d'évacuation</label>
+                <input type="text" placeholder="Hôpital, domicile...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Signatures -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span>✍️ SIGNATURES</span>
+            <span class="icon">▼</span>
+        </div>
+        <div class="section-content">
+            
+            <div class="signature-section">
+                <div class="title">RESPONSABLE DE L'INTERVENTION</div>
+                <div class="field-group">
+                    <label>Nom</label>
+                    <input type="text" placeholder="Nom du responsable">
+                </div>
+                <div class="field-row">
+                    <div class="field-group">
+                        <label>Qualité</label>
+                        <input type="text" placeholder="Ex: Équipier">
+                    </div>
+                    <div class="field-group">
+                        <label>NIVOL</label>
+                        <input type="text" placeholder="N° NIVOL">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label>Signature</label>
+                    <canvas class="signature-canvas" id="signature1"></canvas>
+                    <button class="btn-clear" onclick="clearSignature('signature1')">Effacer</button>
+                </div>
+            </div>
+            
+            <div class="signature-section">
+                <div class="title">PARTIE RÉSERVÉE AU MÉDECIN / INFIRMIER</div>
+                <div class="field-group">
+                    <label>Nom</label>
+                    <input type="text" placeholder="Nom">
+                </div>
+                <div class="field-group">
+                    <label>N° RPPS</label>
+                    <input type="text" placeholder="Numéro RPPS">
+                </div>
+                <div class="field-group">
+                    <label>Signature</label>
+                    <canvas class="signature-canvas" id="signature2"></canvas>
+                    <button class="btn-clear" onclick="clearSignature('signature2')">Effacer</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+</div>
+
+<button class="save-button" onclick="saveFiche()">💾 ENREGISTRER LA FICHE</button>
+
+<script>
+// Toggle sections
+function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const icon = header.querySelector('.icon');
+    
+    header.classList.toggle('collapsed');
+    content.classList.toggle('collapsed');
+    
+    updateProgress();
+}
+
+// Update progress bar
+function updateProgress() {
+    const sections = document.querySelectorAll('.section-content');
+    const openSections = document.querySelectorAll('.section-content:not(.collapsed)');
+    const progress = (openSections.length / sections.length) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+}
+
+// Pain scale selection
+function selectPain(element, value) {
+    document.querySelectorAll('.pain-box').forEach(box => {
+        box.classList.remove('selected');
+    });
+    element.classList.add('selected');
+}
+
+// Aspect selection
+function selectAspect(element) {
+    const siblings = element.parentElement.querySelectorAll('.aspect-option');
+    siblings.forEach(opt => opt.classList.remove('selected'));
+    element.classList.add('selected');
+}
+
+// Checkbox styling
+document.querySelectorAll('.checkbox-label input[type="checkbox"]').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+        if (this.checked) {
+            this.closest('.checkbox-label').classList.add('checked');
+        } else {
+            this.closest('.checkbox-label').classList.remove('checked');
+        }
+    });
+});
+
+// Geste items
+document.querySelectorAll('.geste-item input[type="checkbox"]').forEach(checkbox => {
+    checkbox.addEventListener('change', function() {
+        if (this.checked) {
+            this.closest('.geste-item').classList.add('checked');
+        } else {
+            this.closest('.geste-item').classList.remove('checked');
+        }
+    });
+});
+
+// Signature functionality
+function setupSignature(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    
+    let drawing = false;
+    let lastX = 0;
+    let lastY = 0;
+    
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches ? e.touches[0] : e;
+        return {
+            x: touch.clientX - rect.left,
+            y: touch.clientY - rect.top
+        };
+    }
+    
+    function startDrawing(e) {
+        drawing = true;
+        const pos = getPos(e);
+        lastX = pos.x;
+        lastY = pos.y;
+        e.preventDefault();
+    }
+    
+    function draw(e) {
+        if (!drawing) return;
+        
+        const pos = getPos(e);
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        
+        lastX = pos.x;
+        lastY = pos.y;
+        e.preventDefault();
+    }
+    
+    function stopDrawing() {
+        drawing = false;
+    }
+    
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseout', stopDrawing);
+    
+    canvas.addEventListener('touchstart', startDrawing);
+    canvas.addEventListener('touchmove', draw);
+    canvas.addEventListener('touchend', stopDrawing);
+}
+
+function clearSignature(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+// Initialize signatures
+setupSignature('signature1');
+setupSignature('signature2');
+
+// Save function
+function saveFiche() {
+    // Récupérer les données du formulaire
+    const numeroIntervention = document.querySelector('.header-field input[placeholder="N°"]').value || 'Sans_numero';
+    const dateIntervention = document.querySelector('.header-field input[type="date"]').value || new Date().toISOString().split('T')[0];
+    const nomVictime = document.querySelector('input[placeholder="Nom de famille"]').value || 'Anonyme';
+    
+    // Créer le nom du fichier
+    const fileName = `Fiche_${numeroIntervention}_${nomVictime}_${dateIntervention}.html`;
+    
+    // Cloner le document actuel
+    const htmlContent = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche d'Intervention - ${numeroIntervention}</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .header { background: #667eea; color: white; padding: 20px; margin-bottom: 20px; }
+        .section { margin-bottom: 20px; border: 1px solid #ddd; padding: 15px; }
+        .section-title { font-weight: bold; font-size: 18px; margin-bottom: 10px; color: #667eea; }
+        .field { margin-bottom: 10px; }
+        .field label { font-weight: bold; margin-right: 10px; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        table th { background: #667eea; color: white; }
+        .urgence { background: #fee; border: 2px solid #d00; padding: 10px; margin: 10px 0; }
+        .checked::before { content: "☑ "; }
+        .unchecked::before { content: "☐ "; }
+    </style>
+</head>
+<body>
+    ${document.querySelector('.container').innerHTML}
+    <div style="margin-top: 30px; padding: 10px; background: #f5f5f5; border-top: 2px solid #667eea;">
+        <small>Fiche générée le ${new Date().toLocaleString('fr-FR')} via l'application mobile Fiche d'Intervention</small>
+    </div>
+</body>
+</html>`;
+    
+    // Créer un Blob avec le contenu
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    
+    // Créer un lien de téléchargement
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = fileName;
+    
+    // Déclencher le téléchargement
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    // Afficher une confirmation
+    showNotification('✅ Fiche enregistrée avec succès !');
+}
+
+// Notification
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #10b981;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        z-index: 9999;
+        font-weight: 600;
+        animation: slideIn 0.3s ease;
+    `;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Ajouter les animations
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(-50%) translateY(-20px); opacity: 0; }
+        to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(-50%) translateY(0); opacity: 1; }
+        to { transform: translateX(-50%) translateY(-20px); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+
+// Initialize progress
+updateProgress();
+</script>
+
+</body>
+</html>
